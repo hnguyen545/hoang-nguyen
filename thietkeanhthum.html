@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thiết Kế Thumbnail | HNGUYEN STUDIO</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+font-family:'Be Vietnam Pro',sans-serif;
+
+}
+
+
+body{
+
+background:#050505;
+
+color:white;
+
+}
+
+
+
+
+/* HEADER */
+
+
+header{
+
+
+height:80px;
+
+padding:0 50px;
+
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+
+background:rgba(5,5,5,.85);
+
+backdrop-filter:blur(20px);
+
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+
+}
+
+
+
+.logo{
+
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+
+font-size:24px;
+
+font-weight:800;
+
+
+}
+
+
+
+.logo i{
+
+color:#00eaff;
+
+font-size:30px;
+
+}
+
+
+
+
+nav{
+
+
+display:flex;
+
+gap:18px;
+
+
+}
+
+
+
+nav a{
+
+
+text-decoration:none;
+
+color:#aaa;
+
+
+padding:10px 15px;
+
+
+border-radius:12px;
+
+
+font-size:14px;
+
+font-weight:600;
+
+
+transition:.3s;
+
+
+}
+
+
+
+nav a:hover,
+nav a.active{
+
+
+background:#111;
+
+color:#00eaff;
+
+
+}
+
+
+
+
+
+.header-icon{
+
+
+font-size:22px;
+
+color:#00eaff;
+
+
+}
+
+
+
+
+
+/* HERO */
+
+
+.hero{
+
+
+height:320px;
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+
+flex-direction:column;
+
+
+text-align:center;
+
+
+background:
+
+
+radial-gradient(
+circle at top,
+#003b4a,
+transparent 50%
+);
+
+
+}
+
+
+
+.hero h1{
+
+
+font-size:60px;
+
+
+font-weight:800;
+
+
+background:
+
+linear-gradient(
+90deg,
+#fff,
+#00eaff
+);
+
+
+-webkit-background-clip:text;
+
+
+color:transparent;
+
+
+}
+
+
+
+.hero p{
+
+
+color:#aaa;
+
+font-size:18px;
+
+
+margin-top:15px;
+
+
+}
+
+
+
+
+/* CONTENT */
+
+
+.section{
+
+
+padding:70px 8%;
+
+
+}
+
+
+
+.grid{
+
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:30px;
+
+
+}
+
+
+
+
+
+.card{
+
+
+background:#111;
+
+
+border-radius:25px;
+
+
+overflow:hidden;
+
+
+border:1px solid rgba(255,255,255,.08);
+
+
+transition:.4s;
+
+
+}
+
+
+
+.card:hover{
+
+
+transform:translateY(-10px);
+
+
+border-color:#00eaff;
+
+
+box-shadow:
+
+0 20px 50px rgba(0,234,255,.2);
+
+
+}
+
+
+
+.card img{
+
+
+width:100%;
+
+
+height:240px;
+
+
+object-fit:cover;
+
+
+}
+
+
+
+
+.content{
+
+
+padding:25px;
+
+
+}
+
+
+
+.content h3{
+
+
+font-size:18px;
+
+margin-bottom:10px;
+
+
+}
+
+
+
+.price{
+
+
+font-size:28px;
+
+font-weight:800;
+
+color:#00eaff;
+
+
+margin:15px 0;
+
+
+}
+
+
+
+.btn,
+.demo{
+
+
+width:100%;
+
+
+padding:14px;
+
+
+border:none;
+
+
+border-radius:14px;
+
+
+cursor:pointer;
+
+
+font-weight:700;
+
+
+margin-top:12px;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.demo{
+
+
+background:#222;
+
+
+color:white;
+
+
+}
+
+
+
+.btn{
+
+
+background:#00eaff;
+
+
+color:#000;
+
+
+}
+
+
+
+.btn:hover,
+.demo:hover{
+
+
+transform:translateY(-4px);
+
+
+box-shadow:0 0 25px #00eaff;
+
+
+}
+
+
+
+
+footer{
+
+
+padding:40px;
+
+
+text-align:center;
+
+
+border-top:1px solid rgba(255,255,255,.08);
+
+
+color:#777;
+
+
+}
+
+
+
+
+
+@media(max-width:1000px){
+
+
+.grid{
+
+
+grid-template-columns:repeat(2,1fr);
+
+
+}
+
+
+
+}
+
+
+
+@media(max-width:900px){
+
+
+nav{
+
+
+display:none;
+
+
+}
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+.grid{
+
+
+grid-template-columns:1fr;
+
+
+}
+
+
+
+.hero h1{
+
+
+font-size:35px;
+
+
+}
+
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+
+
+
+<header>
+
+
+<div class="logo">
+
+
+<i class="fa-solid fa-bolt"></i>
+
+
+HNGUYEN STUDIO
+
+
+</div>
+
+
+
+
+<nav>
+
+
+<a href="index.html">
+
+Trang Chủ
+
+</a>
+
+
+
+<a href="songnhac.html">
+
+Sóng Nhạc
+
+</a>
+
+
+
+
+<a class="active" href="thietkeanhthum.html">
+
+Thiết Kế Thumbnail
+
+</a>
+
+
+
+
+<a href="banggiaedit.html">
+
+Bảng Giá Edit
+
+</a>
+
+
+<a href="tainguyen.html">
+Tài Nguyên
+</a>
+
+
+<a href="danhgia.html">
+Đánh Giá
+</a>
+
+
+
+
+<a href="lienhe.html">
+
+Liên Hệ
+
+</a>
+
+
+</nav>
+
+
+
+
+<div class="header-icon">
+
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+<section class="hero">
+
+
+<h1>
+
+THIẾT KẾ THUMBNAIL
+
+</h1>
+
+
+<p>
+
+Thumbnail YouTube chuẩn CTR cao • Cinematic • Premium
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+<section class="section">
+
+
+<div class="grid">
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://img.youtube.com/vi/QtaiXMlq17w/hqdefault.jpg">
+
+
+<div class="content">
+
+
+<h3>
+
+Thumbnail Kênh Lofi Chill
+
+</h3>
+
+
+
+<div class="price">
+
+100K
+
+</div>
+
+
+
+<a href="https://youtu.be/QtaiXMlq17w"
+target="_blank">
+
+
+<button class="demo">
+
+
+<i class="fa-solid fa-play"></i>
+
+Xem Mẫu
+
+
+</button>
+
+
+</a>
+
+
+
+
+<button class="btn">
+
+
+Đặt Ngay
+
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://img.youtube.com/vi/KhOnLHlAHvI/hqdefault.jpg">
+
+
+<div class="content">
+
+
+<h3>
+
+Thumbnail Kênh Nhạc Remix
+
+</h3>
+
+
+
+<div class="price">
+
+50K
+
+</div>
+
+
+
+<a href="https://youtu.be/KhOnLHlAHvI"
+target="_blank">
+
+
+<button class="demo">
+
+
+<i class="fa-solid fa-play"></i>
+
+Xem Mẫu
+
+
+</button>
+
+
+</a>
+
+
+
+
+<button class="btn">
+
+
+Đặt Ngay
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://img.youtube.com/vi/Sr6Q9AQKXUk/hqdefault.jpg">
+
+
+<div class="content">
+
+
+<h3>
+
+Thumbnail Premium
+
+</h3>
+
+
+
+<div class="price">
+
+149K
+
+</div>
+
+
+
+<a href="https://youtu.be/Sr6Q9AQKXUk"
+target="_blank">
+
+
+<button class="demo">
+
+
+<i class="fa-solid fa-play"></i>
+
+Xem Mẫu
+
+
+</button>
+
+
+</a>
+
+
+
+
+<button class="btn">
+
+
+Đặt Ngay
+
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+<h3>
+
+HNGUYEN STUDIO
+
+</h3>
+
+
+
+<p>
+    
+© 2026 HNGUYEN STUDIO
+
+</p>
+
+
+</footer>
+
+
+
+
+
+
+</body>
+
+</html>

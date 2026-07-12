@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Tài Nguyên Miễn Phí | HNGUYEN STUDIO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Be Vietnam Pro',sans-serif;
+}
+
+body{
+background:#050505;
+color:white;
+}
+
+
+/* HEADER */
+
+header{
+
+height:80px;
+padding:0 50px;
+
+display:flex;
+align-items:center;
+
+background:rgba(5,5,5,.85);
+
+backdrop-filter:blur(20px);
+
+position:sticky;
+top:0;
+
+z-index:999;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+
+.logo{
+
+display:flex;
+align-items:center;
+
+gap:12px;
+
+font-size:24px;
+
+font-weight:800;
+
+white-space:nowrap;
+
+}
+
+
+.logo-icon{
+
+color:#00eaff;
+
+}
+
+
+
+.menu{
+
+flex:1;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:5px;
+
+}
+
+
+
+.menu a{
+
+text-decoration:none;
+
+color:#aaa;
+
+padding:10px 14px;
+
+border-radius:12px;
+
+font-weight:600;
+
+font-size:14px;
+
+transition:.3s;
+
+}
+
+
+
+.menu a:hover,
+.menu .active{
+
+background:#111;
+
+color:#00eaff;
+
+}
+
+
+
+
+.cart{
+
+font-size:22px;
+
+}
+
+
+
+
+/* HERO */
+
+
+.hero{
+
+height:320px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+
+background:
+
+radial-gradient(circle,#003b4a,transparent 60%);
+
+}
+
+
+
+.hero h1{
+
+
+font-size:60px;
+
+font-weight:900;
+
+
+background:linear-gradient(
+90deg,
+white,
+#00eaff
+);
+
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+
+
+.hero p{
+
+color:#aaa;
+
+margin-top:15px;
+
+}
+
+
+
+
+/* SEARCH */
+
+
+.search-box{
+
+padding:50px 8% 20px;
+
+text-align:center;
+
+}
+
+
+
+.search-box input{
+
+
+width:400px;
+
+max-width:90%;
+
+
+padding:15px 20px;
+
+
+border-radius:15px;
+
+
+border:none;
+
+
+background:#111;
+
+
+color:white;
+
+
+outline:none;
+
+}
+
+
+
+
+/* RESOURCE */
+
+
+.section{
+
+padding:40px 8%;
+
+}
+
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:30px;
+
+}
+
+
+
+.card{
+
+background:#111;
+
+border-radius:25px;
+
+overflow:hidden;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 20px 50px rgba(0,234,255,.2);
+
+border-color:#00eaff;
+
+}
+
+
+
+.card img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+}
+
+
+
+.content{
+
+padding:25px;
+
+}
+
+
+
+.content h3{
+
+margin:12px 0;
+
+}
+
+
+
+.tag{
+
+display:inline-block;
+
+background:#003b4a;
+
+color:#00eaff;
+
+padding:6px 12px;
+
+border-radius:20px;
+
+font-size:12px;
+
+}
+
+
+
+.desc{
+
+color:#aaa;
+
+margin:15px 0;
+
+}
+
+
+
+
+.download{
+
+
+width:100%;
+
+padding:13px;
+
+
+border-radius:15px;
+
+
+background:#00eaff;
+
+
+font-weight:800;
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:10px;
+
+
+text-decoration:none;
+
+color:#050505;
+
+
+transition:.3s;
+
+}
+
+
+
+.download:hover{
+
+box-shadow:0 0 30px #00eaff;
+
+transform:translateY(-3px);
+
+}
+
+
+
+.download:active{
+
+transform:scale(.95);
+
+}
+
+
+
+
+footer{
+
+padding:40px;
+
+text-align:center;
+
+color:#777;
+
+border-top:1px solid rgba(255,255,255,.1);
+
+}
+
+
+
+
+@media(max-width:1100px){
+
+
+header{
+
+padding:0 20px;
+
+}
+
+
+.menu a{
+
+font-size:12px;
+
+padding:8px;
+
+}
+
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<header>
+
+
+<div class="logo">
+
+<span class="logo-icon">⚡</span>
+
+HNGUYEN STUDIO
+
+</div>
+
+
+
+<nav class="menu">
+
+
+<a href="index.html">
+Trang Chủ
+</a>
+
+
+<a href="songnhac.html">
+Sóng Nhạc
+</a>
+
+
+<a href="thietkethum.html">
+Thiết Kế Thumbnail
+</a>
+
+
+<a href="banggiaedit.html">
+Bảng Giá Edit
+</a>
+
+
+<a class="active" href="tainguyen.html">
+Tài Nguyên
+</a>
+
+<a href="danhgia.html">
+Đánh Giá
+</a>
+
+
+<a href="lienhe.html">
+Liên Hệ
+</a>
+
+
+</nav>
+
+
+
+<div class="cart">
+
+🛒
+
+</div>
+
+
+</header>
+
+
+
+
+
+<section class="hero">
+
+
+<h1>
+
+TÀI NGUYÊN MIỄN PHÍ
+
+</h1>
+
+
+<p>
+
+Preset • Font • Overlay • Template Edit Video
+
+</p>
+
+
+</section>
+
+
+
+
+
+<div class="search-box">
+
+
+<input placeholder="🔍 Tìm tài nguyên...">
+
+
+</div>
+
+
+
+
+
+
+<section class="section">
+
+
+<div class="grid">
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+
+
+<div class="content">
+
+
+<span class="tag">
+
+PRESET
+
+</span>
+
+
+<h3>
+
+Lightroom Preset Cinematic
+
+</h3>
+
+
+<p class="desc">
+
+Preset màu phim điện ảnh miễn phí.
+
+</p>
+
+
+<a class="download"
+href="https://drive.google.com/your-preset-link"
+target="_blank">
+
+<i class="fa-solid fa-download"></i>
+
+Tải Xuống
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1558655146-d09347e92766">
+
+
+<div class="content">
+
+
+<span class="tag">
+
+FONT
+
+</span>
+
+
+<h3>
+
+Bộ Font Việt Hóa Designer
+
+</h3>
+
+
+<p class="desc">
+
+Font đẹp dùng cho thumbnail YouTube.
+
+</p>
+
+
+<a class="download"
+href="https://drive.google.com/your-font-link"
+target="_blank">
+
+<i class="fa-solid fa-download"></i>
+
+Tải Xuống
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://images.unsplash.com/photo-1536240478700-b869070f9279">
+
+
+<div class="content">
+
+
+<span class="tag">
+
+OVERLAY
+
+</span>
+
+
+<h3>
+
+Overlay Ánh Sáng
+
+</h3>
+
+
+<p class="desc">
+
+Hiệu ứng ánh sáng cho edit video.
+
+</p>
+
+
+<a class="download"
+href="https://drive.google.com/your-overlay-link"
+target="_blank">
+
+<i class="fa-solid fa-download"></i>
+
+Tải Xuống
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<footer>
+
+
+<h3>
+
+HNGUYEN STUDIO
+
+</h3>
+
+
+<p>
+
+© 2026 HNGUYEN STUDIO
+
+</p>
+
+
+</footer>
+
+
+
+</body>
+
+</html>

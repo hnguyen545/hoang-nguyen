@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HNGUYEN STUDIO | Edit Video & Thumbnail</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Be Vietnam Pro',sans-serif;
+scroll-behavior:smooth;
+}
+
+
+body{
+
+background:#050505;
+color:white;
+overflow-x:hidden;
+
+}
+
+
+/* LOADER */
+
+#loader{
+
+position:fixed;
+inset:0;
+background:#050505;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+z-index:99999;
+
+transition:1s;
+
+}
+
+
+.loader-box{
+
+text-align:center;
+animation:pulse 2s infinite;
+
+}
+
+
+.loader-box i{
+
+font-size:90px;
+color:#00eaff;
+
+}
+
+
+.loader-box h1{
+
+margin-top:20px;
+font-size:40px;
+letter-spacing:3px;
+
+}
+
+
+
+@keyframes pulse{
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+
+
+/* HEADER */
+
+
+header{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+height:80px;
+
+padding:0 50px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+background:rgba(5,5,5,.85);
+
+backdrop-filter:blur(20px);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+z-index:1000;
+
+}
+
+
+
+.logo{
+
+display:flex;
+align-items:center;
+
+gap:12px;
+
+font-size:24px;
+
+font-weight:800;
+
+}
+
+
+
+.logo i{
+
+color:#00eaff;
+
+font-size:30px;
+
+}
+
+
+
+nav{
+
+display:flex;
+gap:18px;
+
+}
+
+
+
+nav a{
+
+color:#aaa;
+
+text-decoration:none;
+
+font-size:14px;
+
+font-weight:600;
+
+padding:10px 15px;
+
+border-radius:12px;
+
+transition:.3s;
+
+}
+
+
+
+nav a:hover,
+nav a.active{
+
+background:#111;
+
+color:#00eaff;
+
+}
+
+
+
+.header-icon{
+
+font-size:22px;
+
+color:#00eaff;
+
+}
+
+
+
+
+
+/* HERO */
+
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+
+background:
+
+linear-gradient(
+rgba(0,0,0,.75),
+rgba(0,0,0,.8)
+),
+
+url("https://images.unsplash.com/photo-1511379938547-c1f69419868d");
+
+
+background-size:cover;
+
+background-position:center;
+
+}
+
+
+
+.hero-content{
+
+max-width:1000px;
+
+}
+
+
+
+.hero h1{
+
+font-size:75px;
+
+font-weight:800;
+
+background:linear-gradient(
+90deg,#fff,#00eaff
+);
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+}
+
+
+
+.hero p{
+
+font-size:22px;
+
+color:#ddd;
+
+margin:25px 0 40px;
+
+}
+
+
+
+.buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+}
+
+
+
+.btn{
+
+padding:16px 35px;
+
+border-radius:15px;
+
+font-weight:800;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+
+
+.primary{
+
+background:#00eaff;
+
+color:#000;
+
+}
+
+
+
+.secondary{
+
+background:#111;
+
+border:1px solid #333;
+
+color:white;
+
+}
+
+
+
+.btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 0 30px #00eaff;
+
+}
+
+
+
+
+
+/* STATS */
+
+
+.stats{
+
+padding:80px 8%;
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:25px;
+
+}
+
+
+
+.stat{
+
+background:#111;
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.3s;
+
+}
+
+
+
+.stat:hover{
+
+transform:translateY(-10px);
+
+border-color:#00eaff;
+
+}
+
+
+
+.stat h2{
+
+font-size:50px;
+
+color:#00eaff;
+
+}
+
+
+
+
+
+.title{
+
+text-align:center;
+
+font-size:45px;
+
+margin-bottom:50px;
+
+}
+
+
+
+
+/* SERVICE */
+
+
+.services{
+
+padding:80px 8%;
+
+}
+
+
+
+.service-grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:30px;
+
+}
+
+
+
+.card{
+
+background:#111;
+
+padding:40px;
+
+border-radius:25px;
+
+text-align:center;
+
+border:1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+
+}
+
+
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 20px 50px rgba(0,234,255,.2);
+
+border-color:#00eaff;
+
+}
+
+
+
+.card i{
+
+font-size:60px;
+
+color:#00eaff;
+
+margin-bottom:20px;
+
+}
+
+
+
+
+
+/* VIDEO */
+
+
+.videos{
+
+padding:80px 8%;
+
+}
+
+
+
+.video-grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:30px;
+
+}
+
+
+
+.video{
+
+background:#111;
+
+border-radius:25px;
+
+overflow:hidden;
+
+}
+
+
+
+.video img{
+
+width:100%;
+
+height:240px;
+
+object-fit:cover;
+
+}
+
+
+
+.video h3{
+
+padding:20px;
+
+}
+
+
+
+
+
+/* CTA */
+
+
+/* CTA FIX */
+
+.cta{
+
+padding:120px 20px;
+
+text-align:center;
+
+background:
+
+linear-gradient(
+90deg,
+#050505,
+#111,
+#050505
+);
+
+}
+
+
+.cta h2{
+
+font-size:55px;
+
+font-weight:900;
+
+margin-bottom:25px;
+
+line-height:1.2;
+
+letter-spacing:1px;
+
+}
+
+
+.cta p{
+
+font-size:18px;
+
+color:#aaa;
+
+margin-bottom:40px;
+
+line-height:1.6;
+
+}
+
+
+
+.cta .btn{
+
+display:inline-flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:16px 40px;
+
+border-radius:15px;
+
+font-size:16px;
+
+min-width:180px;
+
+}
+
+
+
+.cta .primary{
+
+background:#00eaff;
+
+color:#000;
+
+}
+
+
+
+.cta .primary:hover{
+
+box-shadow:
+
+0 0 35px #00eaff;
+
+transform:translateY(-5px);
+
+}
+
+
+
+@media(max-width:900px){
+
+
+.cta h2{
+
+font-size:35px;
+
+}
+
+
+.cta p{
+
+font-size:15px;
+
+}
+
+
+
+}
+
+
+
+
+
+footer{
+
+padding:40px;
+
+text-align:center;
+
+border-top:1px solid #222;
+
+color:#777;
+
+}
+
+
+
+
+
+@media(max-width:900px){
+
+
+nav{
+
+display:none;
+
+}
+
+
+.hero h1{
+
+font-size:40px;
+
+}
+
+
+.stats,
+.service-grid,
+.video-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+}
+
+/* PARTNER LOGO */
+
+
+.partners{
+
+padding:80px 8%;
+
+text-align:center;
+
+background:#050505;
+
+overflow:hidden;
+
+}
+
+
+
+.partners h2{
+
+
+font-size:45px;
+
+font-weight:900;
+
+
+background:linear-gradient(
+90deg,
+white,
+#00eaff
+);
+
+
+-webkit-background-clip:text;
+
+color:transparent;
+
+
+}
+
+
+
+.partners p{
+
+color:#888;
+
+margin:15px 0 50px;
+
+}
+
+
+
+
+.logo-slider{
+
+
+width:100%;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+
+
+
+.logo-track{
+
+
+display:flex;
+
+width:max-content;
+
+gap:30px;
+
+
+animation:scrollLogo 20s linear infinite;
+
+
+}
+
+
+
+.logo-slider:hover .logo-track{
+
+animation-play-state:paused;
+
+}
+
+
+
+
+.partner-logo{
+
+
+width:180px;
+
+height:120px;
+
+
+background:#111;
+
+
+border-radius:25px;
+
+
+border:1px solid rgba(255,255,255,.08);
+
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+
+transition:.4s;
+
+
+}
+
+
+
+
+.partner-logo img{
+
+
+max-width:80%;
+
+max-height:70%;
+
+object-fit:contain;
+
+
+filter:grayscale(100%);
+
+
+transition:.4s;
+
+
+}
+
+
+
+.partner-logo:hover{
+
+
+transform:translateY(-10px) scale(1.05);
+
+
+border-color:#00eaff;
+
+
+box-shadow:
+
+0 0 30px #00eaff;
+
+
+}
+
+
+
+.partner-logo:hover img{
+
+
+filter:grayscale(0%);
+
+
+}
+
+
+
+@keyframes scrollLogo{
+
+
+from{
+
+transform:translateX(0);
+
+}
+
+
+to{
+
+transform:translateX(-50%);
+
+}
+
+
+}
+
+
+
+
+@media(max-width:900px){
+
+
+.partner-logo{
+
+
+width:130px;
+
+height:90px;
+
+
+}
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<div id="loader">
+
+<div class="loader-box">
+
+<i class="fa-solid fa-bolt"></i>
+
+<h1>HNGUYEN STUDIO</h1>
+
+</div>
+
+</div>
+
+
+
+
+
+<header>
+
+
+<div class="logo">
+
+<i class="fa-solid fa-bolt"></i>
+
+HNGUYEN STUDIO
+
+</div>
+
+
+
+<nav>
+
+<a class="active" href="index.html">
+Trang Chủ
+</a>
+
+<a href="songnhac.html">
+Sóng Nhạc
+</a>
+
+<a href="thietkeanhthum.html">
+Thiết Kế Thumbnail
+</a>
+
+<a href="banggiaedit.html">
+Bảng Giá Edit
+</a>
+
+<a href="tainguyen.html">
+Tài Nguyên
+</a>
+
+<a href="danhgia.html">
+Đánh Giá
+</a>
+
+<a href="lienhe.html">
+Liên Hệ
+</a>
+
+
+</nav>
+
+
+
+<div class="header-icon">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+<section class="hero">
+
+
+<div class="hero-content">
+
+
+<h1>
+EDIT VIDEO CHUYÊN NGHIỆP
+</h1>
+
+
+<p>
+MV Lyrics • Remix • Lofi • Thumbnail YouTube Chuẩn Đề Xuất
+</p>
+
+
+<div class="buttons">
+
+
+<a href="banggiaedit.html" class="btn primary">
+Xem Bảng Giá
+</a>
+
+
+<a href="lienhe.html" class="btn secondary">
+Liên Hệ Ngay
+</a>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section class="stats">
+
+
+<div class="stat">
+
+<h2>500+</h2>
+
+<p>Video Hoàn Thành</p>
+
+</div>
+
+
+<div class="stat">
+
+<h2>300+</h2>
+
+<p>Khách Hàng</p>
+
+</div>
+
+
+<div class="stat">
+
+<h2>24/7</h2>
+
+<p>Hỗ Trợ</p>
+
+</div>
+
+
+<div class="stat">
+
+<h2>99%</h2>
+
+<p>Hài Lòng</p>
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section class="services">
+
+
+<h2 class="title">
+DỊCH VỤ NỔI BẬT
+</h2>
+
+
+
+<div class="service-grid">
+
+
+<div class="card">
+
+<i class="fa-solid fa-music"></i>
+
+<h3>MV Lyrics</h3>
+
+<p>Lyrics chạy theo nhạc chuyên nghiệp.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-film"></i>
+
+<h3>Video Lofi</h3>
+
+<p>Phong cách chill cinematic.</p>
+
+</div>
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-image"></i>
+
+<h3>Thumbnail</h3>
+
+<p>Thiết kế thumbnail chuẩn YouTube.</p>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section class="videos">
+
+
+<h2 class="title">
+VIDEO MẪU
+</h2>
+
+
+<div class="video-grid">
+
+
+<div class="video">
+
+<img src="https://img.youtube.com/vi/TBFTM_HiYJA/maxresdefault.jpg">
+
+<h3>MV Lyrics</h3>
+
+</div>
+
+
+<div class="video">
+
+<img src="https://img.youtube.com/vi/HhcTaxixdSI/maxresdefault.jpg">
+
+<h3>Remix Viral</h3>
+
+</div>
+
+
+<div class="video">
+
+<img src="https://img.youtube.com/vi/QtaiXMlq17w/maxresdefault.jpg">
+
+<h3>Lofi Chill</h3>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+<section class="partners">
+
+
+<h2>
+
+ĐỐI TÁC ĐÃ HỢP TÁC
+
+</h2>
+
+
+<p>
+
+Những thương hiệu đã tin tưởng và đồng hành cùng HNGUYEN STUDIO
+
+</p>
+
+
+
+<div class="logo-slider">
+
+
+<div class="logo-track">
+
+
+
+<div class="partner-logo">
+
+<img src="logo/logo1.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo2.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo3.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo4.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo5.png">
+
+</div>
+
+
+
+
+<!-- LẶP LẠI ĐỂ CHẠY LIÊN TỤC -->
+
+
+<div class="partner-logo">
+
+<img src="logo/logo1.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo2.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo3.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo4.png">
+
+</div>
+
+
+<div class="partner-logo">
+
+<img src="logo/logo5.png">
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section class="cta">
+
+
+<h2>
+SẴN SÀNG HỢP TÁC?
+</h2>
+
+
+<p>
+Liên hệ ngay để nhận báo giá nhanh nhất.
+</p>
+
+
+<a href="lienhe.html" class="btn primary">
+LIÊN HỆ NGAY
+</a>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<footer>
+
+<h3>
+HNGUYEN STUDIO
+</h3>
+
+<p>
+© 2026 HNGUYEN STUDIO
+</p>
+
+
+</footer>
+
+
+
+
+
+
+<script>
+
+
+window.onload=function(){
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.opacity="0";
+
+
+setTimeout(()=>{
+
+document.getElementById("loader").style.display="none";
+
+},1000);
+
+
+},1500);
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+</html>
