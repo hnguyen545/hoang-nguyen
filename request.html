@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request Download System</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#050816,#0b1224,#0f172a);
+color:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+/* MAIN BOX */
+.box{
+width:520px;
+background:rgba(11,18,36,0.9);
+backdrop-filter: blur(12px);
+padding:25px;
+border-radius:18px;
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* TITLE */
+h2{
+text-align:center;
+margin-bottom:5px;
+color:#3b82f6;
+}
+
+.subtitle{
+text-align:center;
+font-size:13px;
+opacity:.7;
+margin-bottom:20px;
+}
+
+/* FILE BOX */
+.file-box{
+background:#111c36;
+padding:12px;
+border-radius:12px;
+margin-bottom:15px;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.file-box b{
+color:#3b82f6;
+}
+
+/* INFO GRID */
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:15px;
+}
+
+.info{
+background:#111c36;
+padding:12px;
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.info h4{
+margin:0;
+font-size:12px;
+opacity:.7;
+}
+
+.info p{
+margin:5px 0 0 0;
+font-size:14px;
+font-weight:bold;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:none;
+border-radius:10px;
+background:#0f172a;
+color:#fff;
+outline:none;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+input:focus{
+border:1px solid #3b82f6;
+box-shadow:0 0 10px rgba(59,130,246,0.3);
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#3b82f6,#2563eb);
+color:#fff;
+cursor:pointer;
+font-weight:bold;
+transition:.2s;
+margin-top:10px;
+}
+
+button:hover{
+transform:scale(1.02);
+}
+
+/* STATUS */
+.status{
+margin-top:15px;
+padding:12px;
+border-radius:10px;
+background:orange;
+color:#000;
+font-weight:bold;
+text-align:center;
+}
+
+/* STEPS */
+.steps{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+font-size:12px;
+opacity:.8;
+}
+
+.step{
+text-align:center;
+flex:1;
+}
+
+.dot{
+width:10px;
+height:10px;
+background:#374151;
+border-radius:50%;
+margin:0 auto 5px auto;
+}
+
+.active .dot{
+background:#3b82f6;
+}
+
+/* DOWNLOAD */
+.download-btn{
+background:linear-gradient(90deg,#22c55e,#16a34a);
+}
+
+.hidden{display:none;}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>📦 HỆ THỐNG TẢI FILE</h2>
+<div class="subtitle">Yêu cầu tải file phải được admin phê duyệt</div>
+
+<!-- FILE INFO -->
+<div class="file-box">
+📁 File đang yêu cầu: <b id="fileName">loading...</b>
+</div>
+
+<!-- INFO GRID -->
+<div class="grid">
+<div class="info">
+<h4>Trạng thái</h4>
+<p id="statusText">⏳ Chờ gửi yêu cầu</p>
+</div>
+
+<div class="info">
+<h4>ID Request</h4>
+<p id="reqId">---</p>
+</div>
+
+<div class="info">
+<h4>Hệ thống</h4>
+<p>Discord Sync</p>
+</div>
+
+<div class="info">
+<h4>Quyền tải</h4>
+<p>Chưa cấp</p>
+</div>
+</div>
+
+<!-- INPUT -->
+<input id="user" placeholder="👤 Tên tài khoản">
+<input id="email" placeholder="📧 Email">
+
+<button onclick="sendRequest()">🚀 Gửi yêu cầu</button>
+
+<div class="status" id="status">⏳ Đang chờ admin duyệt</div>
+
+<button id="downloadBtn" class="hidden download-btn">⬇ TẢI FILE NGAY</button>
+
+<!-- STEPS -->
+<div class="steps">
+<div class="step active">
+<div class="dot"></div>
+Gửi yêu cầu
+</div>
+
+<div class="step">
+<div class="dot"></div>
+Admin duyệt
+</div>
+
+<div class="step">
+<div class="dot"></div>
+Tải file
+</div>
+</div>
+
+</div>
+
+<script>
+
+const WEBHOOK = "https://discord.com/api/webhooks/1518947772387168296/Mn6J_97706cM7bacO5rKVJFY11hTIlUF6AWSBEKOY0RgE1plvHWRgHUQVPrF51nnFTRd";
+
+let file = localStorage.getItem("file");
+let name = localStorage.getItem("name");
+
+let id = Date.now();
+
+document.getElementById("fileName").innerText = name;
+document.getElementById("reqId").innerText = id;
+
+function sendRequest(){
+
+let user = document.getElementById("user").value;
+let email = document.getElementById("email").value;
+
+if(!user || !email){
+alert("Nhập đầy đủ thông tin");
+return;
+}
+
+// lưu request
+let req = {
+id:id,
+user:user,
+email:email,
+file:file,
+name:name,
+status:"pending",
+};
+
+localStorage.setItem("req_"+id, JSON.stringify(req));
+
+// gửi discord
+fetch(WEBHOOK,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+content:`
+📥 NEW REQUEST SYSTEM
+
+👤 User: ${user}
+📧 Email: ${email}
+📦 Name: ${name}
+📁 File: ${file}
+🆔 ID: ${id}
+`
+})
+});
+
+document.getElementById("status").innerText="⏳ Đã gửi yêu cầu";
+document.getElementById("statusText").innerText="Đã gửi";
+}
+
+// check trạng thái admin
+setInterval(()=>{
+
+let status = localStorage.getItem("status_"+id);
+
+if(status=="approved"){
+
+document.getElementById("status").innerText="✅ ĐÃ ĐƯỢC DUYỆT";
+document.getElementById("status").style.background="limegreen";
+
+document.getElementById("statusText").innerText="Approved";
+
+document.getElementById("downloadBtn").classList.remove("hidden");
+
+document.getElementById("downloadBtn").onclick=function(){
+let a=document.createElement("a");
+a.href=file;
+a.download=file;
+a.click();
+};
+
+}
+
+if(status=="rejected"){
+document.getElementById("status").innerText="❌ BỊ TỪ CHỐI";
+document.getElementById("status").style.background="#ef4444";
+document.getElementById("statusText").innerText="Rejected";
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>

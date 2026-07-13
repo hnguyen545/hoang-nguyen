@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Giỏ Hàng</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+background:#020817;
+color:white;
+}
+
+.header{
+height:70px;
+background:#08101f;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 30px;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.logo i{
+color:#3b82f6;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+padding:30px;
+}
+
+.title{
+font-size:36px;
+margin-bottom:25px;
+}
+
+.cart-layout{
+display:grid;
+grid-template-columns:2fr 380px;
+gap:25px;
+}
+
+.cart-list{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.item{
+background:#081223;
+border:1px solid #15233b;
+border-radius:18px;
+padding:15px;
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.item img{
+width:140px;
+height:90px;
+object-fit:cover;
+border-radius:12px;
+}
+
+.info{
+flex:1;
+}
+
+.info h3{
+margin-bottom:10px;
+}
+
+.price{
+color:#3b82f6;
+font-size:22px;
+font-weight:700;
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:10px;
+}
+
+.qty button{
+width:32px;
+height:32px;
+border:none;
+border-radius:8px;
+background:#111827;
+color:white;
+cursor:pointer;
+}
+
+.remove{
+background:#dc2626;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.summary{
+background:#081223;
+border:1px solid #15233b;
+border-radius:18px;
+padding:25px;
+height:fit-content;
+}
+
+.summary h2{
+margin-bottom:20px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+}
+
+.total{
+font-size:28px;
+font-weight:700;
+color:#3b82f6;
+}
+
+.checkout{
+width:100%;
+height:50px;
+border:none;
+border-radius:12px;
+background:#2563eb;
+color:white;
+font-weight:700;
+cursor:pointer;
+margin-top:20px;
+}
+
+.back{
+display:inline-block;
+margin-top:15px;
+color:#94a3b8;
+text-decoration:none;
+}
+
+.empty{
+text-align:center;
+padding:100px 20px;
+opacity:.7;
+}
+
+@media(max-width:1000px){
+
+.cart-layout{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:700px){
+
+.item{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.item img{
+width:100%;
+height:180px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+
+<div class="logo">
+<i class="fa-solid fa-cart-shopping"></i>
+<span>Giỏ Hàng</span>
+</div>
+
+<a href="songnhac.html" style="color:white;text-decoration:none">
+Tiếp tục mua sắm
+<a href="index.html" style="color:white;text-decoration:none">
+Tiếp tục mua sắm
+</a>
+
+</header>
+
+<div class="container">
+
+<h1 class="title">Giỏ Hàng Của Bạn</h1>
+
+<div id="cartContent"></div>
+
+</div>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart(){
+
+const container =
+document.getElementById("cartContent");
+
+if(cart.length===0){
+
+container.innerHTML=`
+
+<div class="empty">
+
+<h2>Chưa có sản phẩm nào</h2>
+
+<br>
+
+<a href="songnhac.html"
+<a href="index.html"
+style="
+background:#2563eb;
+padding:12px 25px;
+border-radius:10px;
+text-decoration:none;
+color:white;
+">
+Mua Ngay
+</a>
+
+</div>
+
+`;
+
+return;
+}
+
+let grouped={};
+
+cart.forEach(item=>{
+
+if(grouped[item.id]){
+
+grouped[item.id].qty++;
+
+}else{
+
+grouped[item.id]={
+...item,
+qty:1
+};
+
+}
+
+});
+
+let html=`
+<div class="cart-layout">
+
+<div class="cart-list">
+`;
+
+let total=0;
+
+Object.values(grouped).forEach(item=>{
+
+total += item.price * item.qty;
+
+html += `
+
+<div class="item">
+
+<img src="${item.image}">
+
+<div class="info">
+
+<h3>${item.name}</h3>
+
+<div class="price">
+${item.price.toLocaleString()}đ
+</div>
+
+<div class="qty">
+
+<button onclick="changeQty(${item.id},-1)">
+-
+</button>
+
+<span>${item.qty}</span>
+
+<button onclick="changeQty(${item.id},1)">
++
+</button>
+
+</div>
+
+</div>
+
+<button
+class="remove"
+onclick="removeItem(${item.id})">
+
+Xóa
+
+</button>
+
+</div>
+
+`;
+
+});
+
+html += `
+</div>
+
+<div class="summary">
+
+<h2>Tóm Tắt Đơn Hàng</h2>
+
+<div class="row">
+<span>Sản phẩm</span>
+<span>${cart.length}</span>
+</div>
+
+<div class="row">
+<span>Tổng tiền</span>
+<span class="total">
+${total.toLocaleString()}đ
+</span>
+</div>
+
+<div class="contact-buttons">
+
+<button
+class="checkout zalo-btn"
+onclick="sendToZalo()">
+
+<i class="fa-solid fa-comment"></i>
+Gửi đơn qua Zalo
+
+</button>
+
+<button
+class="checkout fb-btn"
+onclick="sendToFacebook()">
+
+<i class="fa-brands fa-facebook-messenger"></i>
+Gửi đơn qua Facebook
+
+</button>
+
+</div>
+
+<a href="songnhac.html"
+class="back">
+
+← Tiếp tục mua hàng
+
+</a>
+
+</div>
+
+</div>
+`;
+
+container.innerHTML=html;
+
+}
+
+function changeQty(id,type){
+
+if(type===1){
+
+const product=
+cart.find(item=>item.id===id);
+
+cart.push(product);
+
+}else{
+
+const index=
+cart.findIndex(item=>item.id===id);
+
+if(index>-1){
+
+cart.splice(index,1);
+
+}
+
+}
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+
+}
+
+function removeItem(id){
+
+cart=cart.filter(item=>item.id!==id);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+renderCart();
+
+}
+
+renderCart();
+
+
+
+</script>
+
+<script>
+
+function buildOrderMessage(){
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let grouped = {};
+let total = 0;
+
+cart.forEach(item=>{
+
+if(grouped[item.id]){
+grouped[item.id].qty++;
+}else{
+grouped[item.id]={
+...item,
+qty:1
+};
+}
+
+});
+
+let msg = "🛒 ĐƠN HÀNG MỚI\n\n";
+
+Object.values(grouped).forEach(item=>{
+
+msg +=
+`• ${item.name}
+SL: ${item.qty}
+Giá: ${item.price.toLocaleString()}đ
+
+`;
+
+total += item.price * item.qty;
+
+});
+
+msg +=
+`💰 Tổng tiền: ${total.toLocaleString()}đ`;
+
+return encodeURIComponent(msg);
+
+}
+
+function sendToZalo(){
+
+const message = buildOrderMessage();
+
+/*
+Đổi số điện thoại bên dưới
+VD: 0987654321
+*/
+
+window.open(
+`https://zalo.me/0877780114`,
+'_blank'
+);
+
+}
+
+function sendToFacebook(){
+
+const message = buildOrderMessage();
+
+/*
+Messenger không hỗ trợ truyền text trực tiếp.
+Thay YOUR_PAGE_USERNAME bằng tên page.
+*/
+
+window.open(
+`https://www.facebook.com/xiaoykeditor`,
+'_blank'
+);
+
+}
+
+</script>
+
+</body>
+</html>

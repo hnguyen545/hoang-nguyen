@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#050816;
+color:#fff;
+}
+
+.header{
+padding:15px;
+background:#0b1224;
+text-align:center;
+font-size:20px;
+font-weight:bold;
+color:#3b82f6;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#0b1224;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.small{
+font-size:12px;
+opacity:.7;
+}
+
+.badge{
+padding:5px 10px;
+border-radius:8px;
+font-size:12px;
+text-transform:capitalize;
+}
+
+.pending{background:orange;color:#000;}
+.approved{background:limegreen;color:#000;}
+.rejected{background:#ef4444;color:#fff;}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-left:5px;
+}
+
+.ok{background:limegreen;}
+.no{background:#ef4444;color:#fff;}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">👑 ADMIN DASHBOARD</div>
+
+<div class="container">
+
+<div class="topbar">
+<h3>📥 Requests</h3>
+<button onclick="load()">🔄 Reload</button>
+</div>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+// format time đẹp hơn
+function formatTime(t){
+if(!t) return "No time";
+let d = new Date(t);
+return d.toLocaleString("vi-VN");
+}
+
+function load(){
+
+let box = document.getElementById("list");
+box.innerHTML = "";
+
+let found = false;
+
+for(let i=0;i<localStorage.length;i++){
+
+let key = localStorage.key(i);
+
+if(key.startsWith("req_")){
+
+try{
+
+found = true;
+
+let data = JSON.parse(localStorage.getItem(key));
+
+// fix status mặc định
+if(!data.status) data.status = "pending";
+
+box.innerHTML += `
+<div class="card" id="card_${data.id}">
+
+<div class="row">
+<div>
+<b>${data.user || "Unknown"}</b><br>
+<span class="small">${data.email || "No email"}</span><br>
+<span class="small">📁 File: ${data.file || "No file"}</span><br>
+<span class="small">🆔 ID: ${data.id}</span><br>
+<span class="small">⏰ Time: ${formatTime(data.time)}</span>
+</div>
+
+<div>
+<span class="badge ${data.status}">
+${data.status}
+</span>
+</div>
+</div>
+
+<br>
+
+<div class="row">
+<button class="ok" onclick="approve('${data.id}')">DUYỆT</button>
+<button class="no" onclick="reject('${data.id}')">TỪ CHỐI</button>
+</div>
+
+</div>
+`;
+
+}catch(e){
+console.log("Error parse:", key);
+}
+
+}
+}
+
+if(!found){
+box.innerHTML = "❌ Chưa có request nào";
+}
+}
+
+// DUYỆT
+function approve(id){
+update(id,"approved");
+showNotify("✅ Duyệt thành công ID: " + id);
+}
+
+// TỪ CHỐI
+function reject(id){
+update(id,"rejected");
+showNotify("❌ Đã từ chối ID: " + id);
+}
+
+// UPDATE
+function update(id,status){
+
+let key = "req_" + id;
+
+let data = JSON.parse(localStorage.getItem(key));
+if(!data) return;
+
+data.status = status;
+localStorage.setItem(key, JSON.stringify(data));
+
+// sync user
+localStorage.setItem("status_" + id, status);
+
+load();
+}
+
+// NOTIFICATION 30s AUTO REMOVE
+function showNotify(text){
+
+let note = document.createElement("div");
+
+let now = new Date().toLocaleTimeString("vi-VN");
+
+note.innerHTML = `
+<b>Thông báo</b><br>
+${text}<br>
+<span style="font-size:11px;opacity:.8">${now}</span>
+`;
+
+note.style.position = "fixed";
+note.style.top = "20px";
+note.style.right = "20px";
+note.style.background = "#3b82f6";
+note.style.color = "#fff";
+note.style.padding = "12px 16px";
+note.style.borderRadius = "10px";
+note.style.zIndex = "9999";
+note.style.boxShadow = "0 10px 20px rgba(0,0,0,0.3)";
+note.style.minWidth = "220px";
+
+document.body.appendChild(note);
+
+// fade + remove sau 30s
+setTimeout(()=>{
+note.style.transition = "0.5s";
+note.style.opacity = "0";
+note.style.transform = "translateY(-10px)";
+
+setTimeout(()=>note.remove(),500);
+
+},30000);
+}
+
+load();
+
+</script>
+
+</body>
+</html>

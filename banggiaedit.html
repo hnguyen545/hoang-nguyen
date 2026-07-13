@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bảng Giá Edit | HNGUYEN STUDIO</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+
+*{
+
+margin:0;
+padding:0;
+
+box-sizing:border-box;
+
+font-family:'Be Vietnam Pro',sans-serif;
+
+}
+
+
+
+body{
+
+background:#050505;
+
+color:white;
+
+}
+
+
+
+
+/* HEADER */
+
+
+header{
+
+
+height:80px;
+
+padding:0 50px;
+
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+
+background:rgba(5,5,5,.85);
+
+backdrop-filter:blur(20px);
+
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+
+}
+
+
+
+
+.logo{
+
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+
+font-size:24px;
+
+font-weight:800;
+
+
+}
+
+
+
+.logo i{
+
+
+color:#00eaff;
+
+font-size:30px;
+
+
+}
+
+
+
+
+
+nav{
+
+
+display:flex;
+
+gap:18px;
+
+
+}
+
+
+
+
+nav a{
+
+
+text-decoration:none;
+
+color:#aaa;
+
+
+font-size:14px;
+
+font-weight:600;
+
+
+padding:10px 15px;
+
+
+border-radius:12px;
+
+
+transition:.3s;
+
+
+}
+
+
+
+
+nav a:hover,
+nav a.active{
+
+
+background:#111;
+
+color:#00eaff;
+
+
+}
+
+
+
+.header-icon{
+
+
+font-size:22px;
+
+color:#00eaff;
+
+
+}
+
+
+
+
+
+/* HERO */
+
+
+.hero{
+
+
+height:330px;
+
+
+display:flex;
+
+
+justify-content:center;
+
+
+align-items:center;
+
+
+flex-direction:column;
+
+
+text-align:center;
+
+
+
+background:
+
+
+radial-gradient(
+circle at top,
+#003b4a,
+transparent 50%
+);
+
+
+
+}
+
+
+
+.hero h1{
+
+
+font-size:60px;
+
+
+font-weight:900;
+
+
+background:
+
+linear-gradient(
+90deg,
+#fff,
+#00eaff
+);
+
+
+-webkit-background-clip:text;
+
+
+color:transparent;
+
+
+
+}
+
+
+
+.hero p{
+
+
+margin-top:15px;
+
+
+color:#aaa;
+
+
+}
+
+
+
+
+
+/* CONTENT */
+
+
+.section{
+
+
+padding:70px 8%;
+
+
+}
+
+
+
+.title{
+
+
+text-align:center;
+
+
+font-size:42px;
+
+
+margin-bottom:50px;
+
+
+font-weight:800;
+
+
+}
+
+
+
+
+
+.price-grid{
+
+
+display:grid;
+
+
+grid-template-columns:repeat(3,1fr);
+
+
+gap:30px;
+
+
+max-width:1300px;
+
+
+margin:auto;
+
+
+}
+
+
+
+
+.card{
+
+
+background:#111;
+
+
+border-radius:25px;
+
+
+overflow:hidden;
+
+
+border:1px solid rgba(255,255,255,.08);
+
+
+transition:.4s;
+
+
+position:relative;
+
+
+}
+
+
+
+
+.card:hover{
+
+
+transform:translateY(-12px);
+
+
+border-color:#00eaff;
+
+
+box-shadow:
+
+0 20px 60px rgba(0,234,255,.25);
+
+
+}
+
+
+
+
+
+.card img{
+
+
+width:100%;
+
+
+height:230px;
+
+
+object-fit:cover;
+
+
+}
+
+
+.content{
+
+padding:30px;
+
+}
+
+
+
+.package{
+
+font-size:25px;
+
+font-weight:800;
+
+margin-bottom:15px;
+
+}
+
+
+
+.price{
+
+font-size:42px;
+
+font-weight:900;
+
+color:#00eaff;
+
+}
+
+
+
+.price span{
+
+font-size:14px;
+
+color:#888;
+
+}
+
+
+
+
+.line{
+
+height:1px;
+
+background:rgba(255,255,255,.1);
+
+margin:20px 0;
+
+}
+
+
+
+
+
+.feature{
+
+margin:14px 0;
+
+color:#bbb;
+
+font-size:15px;
+
+}
+
+
+
+.feature i{
+
+color:#00eaff;
+
+margin-right:8px;
+
+}
+
+
+
+.hot{
+
+
+position:absolute;
+
+
+top:20px;
+
+
+right:-40px;
+
+
+background:#00eaff;
+
+
+color:#000;
+
+
+padding:10px 55px;
+
+
+transform:rotate(45deg);
+
+
+font-weight:800;
+
+
+}
+
+
+
+
+
+.btn{
+
+
+width:100%;
+
+
+padding:15px;
+
+
+border:none;
+
+
+border-radius:15px;
+
+
+background:#00eaff;
+
+
+color:#000;
+
+
+font-weight:800;
+
+
+cursor:pointer;
+
+
+margin-top:15px;
+
+
+transition:.3s;
+
+
+}
+
+
+
+.btn:hover{
+
+
+transform:translateY(-5px);
+
+
+box-shadow:0 0 30px #00eaff;
+
+
+}
+
+
+
+
+.demo{
+
+
+display:block;
+
+
+text-align:center;
+
+
+padding:14px;
+
+
+background:#222;
+
+
+color:white;
+
+
+border-radius:15px;
+
+
+text-decoration:none;
+
+
+margin-top:15px;
+
+
+}
+
+
+
+.demo:hover{
+
+
+background:#333;
+
+
+}
+
+
+
+
+
+/* CHAT */
+
+
+.chat-button{
+
+
+position:fixed;
+
+
+right:30px;
+
+
+bottom:30px;
+
+
+width:60px;
+
+
+height:60px;
+
+
+border-radius:50%;
+
+
+background:#00eaff;
+
+
+color:#000;
+
+
+display:flex;
+
+
+align-items:center;
+
+
+justify-content:center;
+
+
+font-size:25px;
+
+
+cursor:pointer;
+
+
+z-index:9999;
+
+
+box-shadow:0 0 30px #00eaff;
+
+
+}
+
+
+
+.chat-box{
+
+
+display:none;
+
+
+position:fixed;
+
+
+right:30px;
+
+
+bottom:100px;
+
+
+width:330px;
+
+
+background:#111;
+
+
+padding:25px;
+
+
+border-radius:20px;
+
+
+border:1px solid rgba(255,255,255,.1);
+
+
+z-index:9999;
+
+
+}
+
+
+
+.chat-title{
+
+
+display:flex;
+
+
+justify-content:space-between;
+
+
+font-weight:800;
+
+
+}
+
+
+
+.chat-box input,
+.chat-box textarea{
+
+
+width:100%;
+
+
+margin-top:15px;
+
+
+padding:12px;
+
+
+border:none;
+
+
+border-radius:10px;
+
+
+background:#050505;
+
+
+color:white;
+
+
+}
+
+
+
+.chat-box textarea{
+
+
+height:100px;
+
+
+resize:none;
+
+
+}
+
+
+
+.chat-box button{
+
+
+width:100%;
+
+
+padding:12px;
+
+
+margin-top:15px;
+
+
+background:#00eaff;
+
+
+border:none;
+
+
+border-radius:10px;
+
+
+font-weight:bold;
+
+
+cursor:pointer;
+
+
+}
+
+
+
+
+footer{
+
+
+padding:40px;
+
+
+text-align:center;
+
+
+color:#777;
+
+
+border-top:1px solid rgba(255,255,255,.1);
+
+
+}
+
+
+
+
+@media(max-width:900px){
+
+
+nav{
+
+display:none;
+
+}
+
+
+.price-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+.hero h1{
+
+font-size:38px;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+<header>
+
+
+<div class="logo">
+
+<i class="fa-solid fa-bolt"></i>
+
+HNGUYEN STUDIO
+
+</div>
+
+
+
+
+<nav>
+
+
+<a href="index.html">
+
+Trang Chủ
+
+</a>
+
+
+<a href="songnhac.html">
+
+Sóng Nhạc
+
+</a>
+
+
+
+<a href="thietkeanhthum.html">
+
+Thiết Kế Thumbnail
+
+</a>
+
+
+
+
+<a class="active" href="banggiaedit.html">
+
+Bảng Giá Edit
+
+</a>
+
+
+<a href="tainguyen.html">
+Tài Nguyên
+</a>
+
+
+<a href="danhgia.html">
+Đánh Giá
+</a>
+
+
+<a href="lienhe.html">
+
+Liên Hệ
+
+</a>
+
+
+</nav>
+
+
+
+
+<div class="header-icon">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+<section class="hero">
+
+
+<h1>
+
+BẢNG GIÁ EDIT VIDEO
+
+</h1>
+
+
+<p>
+
+MV Lyrics • Remix • Lofi • Thumbnail YouTube
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+<section class="section">
+
+
+<h2 class="title">
+
+CÁC GÓI DỊCH VỤ
+
+</h2>
+
+
+
+
+<div class="price-grid">
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://img.youtube.com/vi/TBFTM_HiYJA/maxresdefault.jpg">
+
+
+<div class="content">
+
+
+<div class="package">
+
+Lyrics Video
+
+</div>
+
+
+
+<div class="price">
+
+80K
+
+<span>/Video</span>
+
+</div>
+
+
+
+<div class="line"></div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Lyrics chạy theo nhạc
+
+</div>
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Hiệu ứng chuyển cảnh
+
+</div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Full HD YouTube
+
+</div>
+
+
+
+
+<a class="demo"
+href="https://youtu.be/TBFTM_HiYJA"
+target="_blank">
+
+
+<i class="fa-solid fa-play"></i>
+
+Xem Video Mẫu
+
+
+</a>
+
+
+
+<button class="btn">
+
+Chọn Gói
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<div class="hot">
+
+HOT
+
+</div>
+
+
+<img src="https://img.youtube.com/vi/HhcTaxixdSI/maxresdefault.jpg">
+
+
+
+<div class="content">
+
+
+<div class="package">
+
+Combo MV Lyrics
+
+</div>
+
+
+<div class="price">
+
+300K
+
+<span>/Video</span>
+
+</div>
+
+
+
+<div class="line"></div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+MV Lyrics chuyên nghiệp
+
+</div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Hiệu ứng Cinematic
+
+</div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Thumbnail kèm theo
+
+</div>
+
+
+
+
+<a class="demo"
+href="https://youtu.be/HhcTaxixdSI"
+target="_blank">
+
+
+<i class="fa-solid fa-play"></i>
+
+Xem Video Mẫu
+
+
+</a>
+
+
+
+<button class="btn">
+
+Chọn Gói
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<img src="https://img.youtube.com/vi/QtaiXMlq17w/maxresdefault.jpg">
+
+
+<div class="content">
+
+
+<div class="package">
+
+Combo Video Lofi
+
+</div>
+
+
+
+<div class="price">
+
+200K
+
+<span>/Video</span>
+
+</div>
+
+
+
+
+<div class="line"></div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Style Lofi Chill
+
+</div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Màu phim điện ảnh
+
+</div>
+
+
+
+<div class="feature">
+
+<i class="fa-solid fa-check"></i>
+
+Hỗ trợ Thumbnail
+
+</div>
+
+
+
+<a class="demo"
+href="https://youtu.be/QtaiXMlq17w"
+target="_blank">
+
+
+<i class="fa-solid fa-play"></i>
+
+Xem Video Mẫu
+
+
+</a>
+
+
+
+<button class="btn">
+
+Chọn Gói
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<div class="chat-button" onclick="openChat()">
+
+<i class="fa-solid fa-message"></i>
+
+</div>
+
+
+
+
+<div class="chat-box" id="chatBox">
+
+
+<div class="chat-title">
+
+💬 HNGUYEN STUDIO
+
+<span onclick="closeChat()">×</span>
+
+</div>
+
+
+
+<input id="chatName" placeholder="Tên của bạn">
+
+
+<textarea id="chatText"
+placeholder="Bạn cần hỗ trợ gì?"></textarea>
+
+
+
+<button onclick="sendChat()">
+
+Gửi Tin Nhắn
+
+</button>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function openChat(){
+
+document.getElementById("chatBox")
+.style.display="block";
+
+}
+
+
+
+function closeChat(){
+
+document.getElementById("chatBox")
+.style.display="none";
+
+}
+
+
+
+function sendChat(){
+
+
+let name=document
+.getElementById("chatName").value;
+
+
+if(!name){
+
+alert("Vui lòng nhập tên");
+
+return;
+
+}
+
+
+alert(
+"Cảm ơn "+name+
+"! HNGUYEN STUDIO sẽ liên hệ sớm."
+);
+
+
+}
+
+
+
+</script>
+
+
+
+
+
+<footer>
+
+
+<h3>
+
+HNGUYEN STUDIO
+
+</h3>
+
+
+<p>
+
+© 2026 HNGUYEN STUDIO - Edit Video & Thumbnail
+
+</p>
+
+
+</footer>
+
+
+
+</body>
+
+</html>
